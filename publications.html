@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letters — jwhitecreatives</title>
+  <meta name="description" content="All essays and letters published by jwhitecreatives." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ====== NAV ====== -->
+  <nav>
+    <a href="index.html" class="nav-logo">J.White <span>Creatives</span></a>
+    <ul class="nav-links">
+      <li><a href="publications.html" class="active">Letters</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <div class="container">
+
+      <!-- ====== HEADER ====== -->
+      <div class="publications-header">
+        <p class="label">All letters</p>
+        <div class="divider"></div>
+        <h1>The correspondence</h1>
+      </div>
+
+      <!-- ====== FILTER TAGS ====== -->
+      <div id="filter-bar" style="padding: 28px 0 0; display: flex; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--cream-deep); padding-bottom: 28px;">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- ====== ESSAYS LIST ====== -->
+      <div class="essays-list" id="essays-list">
+        <!-- Populated by JS -->
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">J.White Creatives</div>
+      <ul class="footer-links">
+        <li><a href="publications.html">Letters</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 jwhitecreatives</p>
+    </div>
+  </footer>
+
+  <script>
+    let allEssays = [];
+    let activeTag = null;
+
+    fetch('essays.json')
+      .then(r => r.json())
+      .then(essays => {
+        allEssays = essays.sort((a, b) => new Date(b.date) - new Date(a.date));
+        buildFilters();
+        renderEssays(allEssays);
+      });
+
+    function buildFilters() {
+      const tags = [...new Set(allEssays.flatMap(e => e.tags || []))];
+      const bar = document.getElementById('filter-bar');
+
+      const allBtn = createFilterBtn('All', null);
+      bar.appendChild(allBtn);
+
+      tags.forEach(tag => {
+        bar.appendChild(createFilterBtn(tag, tag));
+      });
+    }
+
+    function createFilterBtn(label, tag) {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      btn.className = 'tag filter-tag';
+      if (tag === activeTag) btn.classList.add('active');
+      btn.style.cssText = 'cursor:pointer; background:none; font-family:inherit;';
+      btn.addEventListener('click', () => {
+        activeTag = tag;
+        document.querySelectorAll('.filter-tag').forEach(b => b.style.color = 'var(--green-mid)');
+        btn.style.color = 'var(--green-dark)';
+        btn.style.borderColor = 'var(--green-dark)';
+        renderEssays(tag ? allEssays.filter(e => e.tags && e.tags.includes(tag)) : allEssays);
+      });
+      return btn;
+    }
+
+    function renderEssays(essays) {
+      const list = document.getElementById('essays-list');
+      list.innerHTML = '';
+
+      if (essays.length === 0) {
+        list.innerHTML = '<p style="padding: 48px 0; color: var(--text-muted); font-style: italic;">No letters here yet.</p>';
+        return;
+      }
+
+      essays.forEach(essay => {
+        const a = document.createElement('a');
+        a.className = 'essay-item';
+        a.href = `essay.html?slug=${essay.slug}`;
+
+        const tags = (essay.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+
+        a.innerHTML = `
+          <div class="essay-item-date">${essay.dateDisplay}</div>
+          <div class="essay-item-body">
+            <div class="essay-item-recipient">${essay.recipient}</div>
+            <div class="essay-item-title">${essay.title}</div>
+            <div class="essay-item-excerpt">${essay.excerpt}</div>
+            <div class="essay-item-tags">${tags}</div>
+          </div>
+        `;
+
+        list.appendChild(a);
+      });
+    }
+  </script>
+
+</body>
+</html>

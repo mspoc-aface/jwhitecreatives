@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essay — jwhitecreatives</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ====== NAV ====== -->
+  <nav>
+    <a href="index.html" class="nav-logo">J.White <span>Creatives</span></a>
+    <ul class="nav-links">
+      <li><a href="publications.html">Letters</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- ====== ESSAY HEADER ====== -->
+    <div class="container">
+      <div class="essay-header" id="essay-header">
+        <p class="label" id="essay-label">letter</p>
+        <h1 id="essay-title"></h1>
+        <p class="essay-recipient-line" id="essay-recipient"></p>
+        <p class="essay-date-line" id="essay-date"></p>
+      </div>
+
+      <!-- ====== ESSAY BODY ====== -->
+      <div class="essay-body" id="essay-body">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- ====== ESSAY NAV ====== -->
+      <div class="essay-nav" id="essay-nav">
+        <a href="publications.html" id="back-link">← All letters</a>
+        <a href="#" id="next-link" style="display:none;"></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">J.White Creatives</div>
+      <ul class="footer-links">
+        <li><a href="publications.html">Letters</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 jwhitecreatives</p>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug');
+
+    if (!slug) {
+      window.location.href = 'publications.html';
+    }
+
+    fetch('essays.json')
+      .then(r => r.json())
+      .then(essays => {
+        const essay = essays.find(e => e.slug === slug);
+        if (!essay) {
+          document.getElementById('essay-body').innerHTML =
+            '<p style="color:var(--text-muted); font-style:italic;">Letter not found.</p>';
+          return;
+        }
+
+        // Update page title
+        document.title = `${essay.title} — jwhitecreatives`;
+
+        // Header
+        document.getElementById('essay-title').textContent = essay.title;
+        document.getElementById('essay-recipient').textContent = essay.recipient;
+        document.getElementById('essay-date').textContent = essay.dateDisplay;
+
+        // Tags as label
+        if (essay.tags && essay.tags.length > 0) {
+          document.getElementById('essay-label').textContent = essay.tags.join(' · ');
+        }
+
+        // Body
+        const body = document.getElementById('essay-body');
+        (essay.content || []).forEach(block => {
+          const el = document.createElement('p');
+          el.textContent = block.text;
+          if (block.type === 'opening') el.classList.add('opening');
+          if (block.type === 'signature') el.classList.add('signature');
+          body.appendChild(el);
+        });
+
+        // Next/prev
+        const sorted = essays.sort((a, b) => new Date(b.date) - new Date(a.date));
+        const idx = sorted.findIndex(e => e.slug === slug);
+
+        if (idx > 0) {
+          const prev = sorted[idx - 1];
+          const nextLink = document.getElementById('next-link');
+          nextLink.style.display = 'inline';
+          nextLink.href = `essay.html?slug=${prev.slug}`;
+          nextLink.textContent = `${prev.recipient} →`;
+        }
+      });
+  </script>
+
+</body>
+</html>

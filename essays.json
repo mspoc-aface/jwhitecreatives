@@ -1,0 +1,55 @@
+[
+  {
+    "slug": "dear-solitude",
+    "title": "On learning to stay",
+    "recipient": "Dear Solitude",
+    "date": "2025-06-01",
+    "dateDisplay": "June 2025",
+    "excerpt": "There is a kind of quiet that is not peace, but practice. I am learning the difference.",
+    "tags": ["introspection", "living"],
+    "featured": true,
+    "content": [
+      { "type": "opening", "text": "Dear Solitude," },
+      { "type": "p", "text": "I used to run from you the way one runs from an awkward relative at a party — always excusing myself, always finding somewhere else to be. I'd fill the silence with podcasts, plans, the low hum of other people's voices. Anything to avoid the particular weight of my own company." },
+      { "type": "p", "text": "But this year I've been sitting in rooms alone more than I ever have. Not by philosophy, simply by geography — placed somewhere far enough from everything familiar that the noise took a while to find me. And in that interval, I met you properly for the first time." },
+      { "type": "p", "text": "You are not, it turns out, the absence of things. You are something unto yourself. You have texture. A kind of pressure, like a hand against a door. I push back, sometimes. Other times I let you in." },
+      { "type": "p", "text": "I am still learning when to do which." },
+      { "type": "signature", "text": "— J" }
+    ]
+  },
+  {
+    "slug": "dear-kinshasa",
+    "title": "What the river taught me about time",
+    "recipient": "Dear Kinshasa",
+    "date": "2025-04-15",
+    "dateDisplay": "April 2025",
+    "excerpt": "You are a city that refuses to be hurried. I have been arguing with that since I arrived.",
+    "tags": ["place", "time", "Africa"],
+    "featured": false,
+    "content": [
+      { "type": "opening", "text": "Dear Kinshasa," },
+      { "type": "p", "text": "I want to tell you about the river. The way it doesn't care what you expected. You arrive with calendars, with deadlines, with the particular urgency of someone who has somewhere to be — and the river is simply there, wide and indifferent, doing what rivers do." },
+      { "type": "p", "text": "I've been fighting your sense of time since I arrived. Everything here moves on a current I don't fully understand. Plans shift like weather. Meetings begin when the last person arrives, and somehow this is right. There is a logic underneath it I am still decoding." },
+      { "type": "p", "text": "What I know is this: I have never been so consistently humbled by a city. And I have never been so often surprised by beauty." },
+      { "type": "signature", "text": "— J" }
+    ]
+  },
+  {
+    "slug": "dear-ambition",
+    "title": "A letter I keep rewriting",
+    "recipient": "Dear Ambition",
+    "date": "2025-02-10",
+    "dateDisplay": "February 2025",
+    "excerpt": "You have been with me so long I sometimes mistake you for a personality trait rather than a choice.",
+    "tags": ["work", "identity"],
+    "featured": false,
+    "content": [
+      { "type": "opening", "text": "Dear Ambition," },
+      { "type": "p", "text": "You arrived early. Before I had words for you, you were already there, pressing against the inside of things, making them feel small. I fed you. You are still hungry." },
+      { "type": "p", "text": "I've been asking lately: whose are you? Were you always mine, or did I pick you up somewhere, from someone, the way one picks up an accent without noticing? I look at the things I've wanted and I'm not always sure I wanted them, or simply saw that wanting them was something people like me were supposed to do." },
+      { "type": "p", "text": "This is not a breakup letter. I don't think I could write that even if I tried. But it is a renegotiation. There are things I want now that you have no language for — slowness, enough, the particular satisfaction of a thing done for no one else." },
+      { "type": "p", "text": "I am trying to teach you those words." },
+      { "type": "signature", "text": "— J" }
+    ]
+  }
+]

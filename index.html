@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jwhitecreatives — letters & essays</title>
+  <meta name="description" content="Letters written to people, places, ideas. Essays in the form of correspondence." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ====== NAV ====== -->
+  <nav>
+    <a href="index.html" class="nav-logo">J.White <span>Creatives</span></a>
+    <ul class="nav-links">
+      <li><a href="publications.html">Letters</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- ====== HERO ====== -->
+    <section class="hero">
+      <div class="container">
+        <p class="label">白茉莉 &nbsp;·&nbsp; jasmine white creatives</p>
+        <h1>Letters to people,<br>places, and ideas.</h1>
+        <p class="hero-sub">Essays in the form of correspondence. On living, on time, on the things we carry.</p>
+        <a href="publications.html" class="btn">Read the letters</a>
+      </div>
+    </section>
+
+    <!-- ====== FEATURED ESSAY ====== -->
+    <section class="featured-section" id="featured">
+      <div class="container">
+        <p class="label">Latest letter</p>
+        <div class="featured-card" id="featured-card">
+          <!-- Populated by JS -->
+          <div class="featured-meta">
+            <p class="essay-date"></p>
+            <p class="essay-recipient"></p>
+          </div>
+          <div class="divider-v"></div>
+          <div class="featured-content">
+            <h3></h3>
+            <p></p>
+            <a class="read-link" href="#">Read</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== ABOUT STRIP ====== -->
+    <section style="padding: 80px 0;">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 32px;">
+        <div style="max-width: 440px;">
+          <p class="label" style="margin-bottom: 14px;">About the project</p>
+          <p style="font-family: var(--font-display); font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin: 0;">
+            jwhitecreatives is a space for essays written as letters — to strangers, to cities, to abstract nouns, to selves past and future. A practice of attention, made public.
+          </p>
+        </div>
+        <a href="about.html" class="btn">More about this space</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">J.White Creatives</div>
+      <ul class="footer-links">
+        <li><a href="publications.html">Letters</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <p class="footer-copy">© 2025 jwhitecreatives</p>
+    </div>
+  </footer>
+
+  <script>
+    // Load featured essay from essays.json
+    fetch('essays.json')
+      .then(r => r.json())
+      .then(essays => {
+        const featured = essays.find(e => e.featured) || essays[0];
+        if (!featured) return;
+
+        const card = document.getElementById('featured-card');
+        card.querySelector('.essay-date').textContent = featured.dateDisplay;
+        card.querySelector('.essay-recipient').textContent = featured.recipient;
+        card.querySelector('h3').textContent = featured.title;
+        card.querySelector('p').textContent = featured.excerpt;
+        card.querySelector('.read-link').href = `essay.html?slug=${featured.slug}`;
+      })
+      .catch(() => {
+        // Hide featured section if no data yet
+        document.getElementById('featured').style.display = 'none';
+      });
+  </script>
+
+</body>
+</html>
