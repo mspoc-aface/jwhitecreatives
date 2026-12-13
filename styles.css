@@ -1,27 +1,58 @@
 /* ============================================
-   JASMINE WHITE CREATIVES — styles.css
+   J. WHITE CREATIVES — styles.css
    白茉莉
+   Palette: Deep Fir / Fir / Moss / Mint / Cream / Ink
+   Type: Inter (text), Playwrite US Modern (logo + slogans)
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400&family=Ms+Madi&display=swap');
+/* ---- Fonts (self-hosted, see /fonts) ---- */
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playwrite US Modern';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/playwrite-us-modern-latin-300-normal.woff2') format('woff2');
+}
 
 /* ---- Variables ---- */
 :root {
-  --green-dark:   #0a4931;
-  --green-mid:    #3d7a63;
-  --green-soft:   #c4d9cf;
-  --cream:        #f5f2eb;
-  --cream-deep:   #ede9df;
-  --text-dark:    #1e1e1e;
-  --text-muted:   #7a7060;
-  --white:        #ffffff;
+  --deep-fir:   #0A3622;  /* primary: logo, headings, footer */
+  --fir:        #1B4D36;  /* hover / secondary surface */
+  --moss:       #43705A;  /* rules, small accents (5.1:1 on cream; not on mint) */
+  --mint:       #D9E8DC;  /* soft fills, tag borders, text on deep fir */
+  --cream:      #F4F2EC;  /* page background */
+  --cream-deep: #E8E5DB;  /* hairlines and quiet panels */
+  --ink:        #17261E;  /* body text */
+  --ink-soft:   #3C4A41;  /* captions, labels, dates */
+  --white:      #ffffff;
 
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body:    'Lato', Helvetica Neue, Arial, sans-serif;
-  --font-logo:    'Ms Madi', cursive;
+  --font-text:   'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-script: 'Playwrite US Modern', 'Segoe Script', cursive;
+  --font-zh:     'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 
-  --max-width:    860px;
-  --nav-height:   72px;
+  --max-width:  860px;
+  --nav-height: 76px;
 }
 
 /* ---- Reset ---- */
@@ -31,16 +62,24 @@ html { scroll-behavior: smooth; }
 
 body {
   background-color: var(--cream);
-  color: var(--text-dark);
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: 18px;
-  line-height: 1.8;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+}
+
+.zh { font-family: var(--font-zh); font-weight: 300; }
+.script { font-family: var(--font-script); font-weight: 300; }
 
 
 /* ============================================
@@ -61,38 +100,64 @@ nav {
 }
 
 .nav-logo {
-  font-family: var(--font-logo);
-  font-weight: 400;
-  font-size: 1.9rem;
-  letter-spacing: 0.02em;
-  color: var(--green-dark);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--deep-fir);
   line-height: 1;
 }
 
+.nav-logo img {
+  width: 46px;
+  height: 46px;
+  flex: none;
+}
+
 .nav-logo span {
-  color: var(--green-mid);
+  font-family: var(--font-script);
+  font-weight: 300;
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
-  gap: 36px;
+  align-items: center;
+  gap: 32px;
   list-style: none;
 }
 
 .nav-links a {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--ink-soft);
   transition: color 0.2s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: var(--green-dark);
+  color: var(--deep-fir);
 }
+
+.nav-links a.active {
+  border-bottom: 1px solid var(--moss);
+  padding-bottom: 4px;
+}
+
+.nav-links a.nav-cta {
+  background: var(--deep-fir);
+  color: var(--cream);
+  padding: 9px 18px;
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.nav-links a.nav-cta:hover { background: var(--fir); color: var(--cream); }
+
 
 /* ============================================
    PAGE WRAPPER
@@ -115,31 +180,32 @@ nav {
    ============================================ */
 
 h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--green-dark);
+  font-family: var(--font-text);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--deep-fir);
 }
 
-h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); letter-spacing: 0.01em; }
-h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
-h3 { font-size: 1.35rem; }
+h1 { font-size: clamp(2rem, 4.6vw, 3rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+h3 { font-size: 1.3rem; }
 
 p { margin-bottom: 1.25em; }
 
 .label {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--ink-soft);
 }
 
 .divider {
   width: 40px;
   height: 1px;
-  background: var(--green-mid);
+  background: var(--moss);
   margin: 20px 0;
 }
 
@@ -149,54 +215,61 @@ p { margin-bottom: 1.25em; }
    ============================================ */
 
 .hero {
-  padding: 100px 0 80px;
+  padding: 96px 0 80px;
   border-bottom: 1px solid var(--cream-deep);
 }
 
-.hero .label {
-  margin-bottom: 20px;
-}
+.hero .label { margin-bottom: 24px; }
 
-.hero h1 {
-  max-width: 640px;
-  margin-bottom: 20px;
+.hero h1.slogan {
+  font-family: var(--font-script);
+  font-weight: 300;
+  font-size: clamp(2rem, 5.6vw, 3.4rem);
+  line-height: 1.4;
+  letter-spacing: 0;
+  max-width: 680px;
+  margin-bottom: 24px;
 }
 
 .hero-sub {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.2rem;
-  color: var(--text-muted);
+  font-size: 1.1rem;
+  color: var(--ink-soft);
   max-width: 520px;
   margin-bottom: 40px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .btn {
   display: inline-block;
   padding: 12px 28px;
-  border: 1px solid var(--green-dark);
-  color: var(--green-dark);
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  border: 1px solid var(--deep-fir);
+  color: var(--deep-fir);
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn:hover {
-  background: var(--green-dark);
+  background: var(--deep-fir);
   color: var(--cream);
 }
 
 .btn-filled {
-  background: var(--green-dark);
+  background: var(--deep-fir);
   color: var(--cream);
 }
 
 .btn-filled:hover {
-  background: var(--green-mid);
-  border-color: var(--green-mid);
+  background: var(--fir);
+  border-color: var(--fir);
 }
 
 
@@ -209,9 +282,7 @@ p { margin-bottom: 1.25em; }
   border-bottom: 1px solid var(--cream-deep);
 }
 
-.featured-section .label {
-  margin-bottom: 12px;
-}
+.featured-section .label { margin-bottom: 12px; }
 
 .featured-card {
   display: grid;
@@ -229,39 +300,36 @@ p { margin-bottom: 1.25em; }
 }
 
 .featured-meta .essay-date {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
   margin-bottom: 10px;
 }
 
 .featured-meta .essay-recipient {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-weight: 500;
   font-size: 1rem;
-  color: var(--green-mid);
+  color: var(--moss);
   margin-bottom: 16px;
 }
 
-.featured-content h3 {
-  margin-bottom: 16px;
-}
+.featured-content h3 { margin-bottom: 16px; }
 
 .featured-content p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
 }
 
 .read-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 0.78rem;
-  letter-spacing: 0.15em;
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--green-dark);
+  color: var(--deep-fir);
   margin-top: 20px;
   transition: gap 0.2s ease;
 }
@@ -275,7 +343,7 @@ p { margin-bottom: 1.25em; }
 
 
 /* ============================================
-   ESSAY GRID (Publications)
+   ESSAY LIST (Publications)
    ============================================ */
 
 .publications-header {
@@ -283,9 +351,28 @@ p { margin-bottom: 1.25em; }
   border-bottom: 1px solid var(--cream-deep);
 }
 
-.essays-list {
-  padding: 0;
+.publications-header .subscribe-line {
+  margin: 20px 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
 }
+
+.subscribe-line a {
+  color: var(--deep-fir);
+  border-bottom: 1px solid var(--moss);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--cream-deep);
+}
+
+.filter-bar[hidden] { display: none; }
+
+.essays-list { padding: 0; }
 
 .essay-item {
   display: grid;
@@ -294,42 +381,48 @@ p { margin-bottom: 1.25em; }
   align-items: start;
   padding: 40px 0;
   border-bottom: 1px solid var(--cream-deep);
-  text-decoration: none;
   transition: opacity 0.2s ease;
 }
 
-.essay-item:hover { opacity: 0.7; }
+.essay-item:hover { opacity: 0.75; }
 
 .essay-item-date {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
-  padding-top: 4px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  padding-top: 6px;
 }
 
-.essay-item-body {}
-
 .essay-item-recipient {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-weight: 500;
   font-size: 0.9rem;
-  color: var(--green-mid);
+  color: var(--moss);
   margin-bottom: 6px;
 }
 
 .essay-item-title {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 400;
-  color: var(--green-dark);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--deep-fir);
   margin-bottom: 10px;
   line-height: 1.25;
 }
 
 .essay-item-excerpt {
   font-size: 1rem;
-  color: var(--text-muted);
+  color: var(--ink-soft);
   line-height: 1.7;
+}
+
+.essay-item-source {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deep-fir);
 }
 
 .essay-item-tags {
@@ -340,13 +433,30 @@ p { margin-bottom: 1.25em; }
 }
 
 .tag {
+  font-family: var(--font-text);
+  font-weight: 500;
   font-size: 0.68rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--green-mid);
-  border: 1px solid var(--green-soft);
+  color: var(--moss);
+  background: none;
+  border: 1px solid var(--mint);
   padding: 3px 10px;
   border-radius: 2px;
+}
+
+/* Filter buttons reuse .tag; only one is .active at a time */
+.filter-tag {
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.filter-tag:hover { border-color: var(--moss); }
+
+.filter-tag.active {
+  background: var(--deep-fir);
+  border-color: var(--deep-fir);
+  color: var(--cream);
 }
 
 
@@ -360,26 +470,32 @@ p { margin-bottom: 1.25em; }
   text-align: center;
 }
 
-.essay-header .label {
-  margin-bottom: 16px;
-}
-
-.essay-header h1 {
-  margin-bottom: 16px;
-}
+.essay-header .label { margin-bottom: 16px; }
+.essay-header h1 { margin-bottom: 16px; }
 
 .essay-header .essay-recipient-line {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.25rem;
-  color: var(--green-mid);
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--moss);
   margin-bottom: 8px;
 }
 
 .essay-header .essay-date-line {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+.essay-figure {
+  margin: 48px 0 0;
+}
+
+.essay-figure[hidden] { display: none; }
+
+.essay-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
 }
 
 .essay-body {
@@ -389,22 +505,38 @@ p { margin-bottom: 1.25em; }
 }
 
 .essay-body p {
-  font-size: 1.15rem;
-  line-height: 1.95;
-  color: var(--text-dark);
-  margin-bottom: 1.6em;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink);
+  margin-bottom: 1.5em;
 }
 
 .essay-body .opening {
-  font-size: 1.25rem;
-  font-style: italic;
-  color: var(--green-dark);
+  font-family: var(--font-script);
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--deep-fir);
 }
 
 .essay-body .signature {
   margin-top: 48px;
-  font-style: italic;
-  color: var(--text-muted);
+  font-family: var(--font-script);
+  font-weight: 300;
+  color: var(--ink-soft);
+}
+
+.essay-subscribe {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.essay-subscribe a {
+  color: var(--deep-fir);
+  border-bottom: 1px solid var(--moss);
 }
 
 .essay-nav {
@@ -418,22 +550,32 @@ p { margin-bottom: 1.25em; }
 }
 
 .essay-nav a {
-  font-size: 0.78rem;
-  letter-spacing: 0.15em;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--green-dark);
+  color: var(--deep-fir);
   transition: color 0.2s;
 }
 
-.essay-nav a:hover { color: var(--green-mid); }
+.essay-nav a:hover { color: var(--moss); }
 
 
 /* ============================================
    ABOUT PAGE
    ============================================ */
 
-.about-header {
-  padding: 80px 0 60px;
+.about-header { padding: 80px 0 60px; }
+
+.about-header h1.zh {
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+.about-header .about-name {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  margin-top: 12px;
 }
 
 .about-content {
@@ -444,16 +586,18 @@ p { margin-bottom: 1.25em; }
 }
 
 .about-text p {
-  font-size: 1.1rem;
-  line-height: 1.85;
-  color: var(--text-dark);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
 }
 
-.about-aside {}
-
-.about-aside .label {
-  margin-bottom: 16px;
+.about-text .about-sign {
+  font-family: var(--font-script);
+  font-weight: 300;
+  color: var(--ink-soft);
 }
+
+.about-aside .label { margin-bottom: 16px; }
 
 .social-links {
   list-style: none;
@@ -463,31 +607,29 @@ p { margin-bottom: 1.25em; }
 }
 
 .social-links a {
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
   display: flex;
   align-items: center;
   gap: 10px;
   transition: color 0.2s;
 }
 
-.social-links a:hover { color: var(--green-dark); }
+.social-links a:hover { color: var(--deep-fir); }
 
 .coming-soon-box {
   margin-top: 48px;
   padding: 24px;
   background: var(--cream-deep);
-  border-left: 2px solid var(--green-soft);
+  border-left: 2px solid var(--moss);
 }
 
-.coming-soon-box .label {
-  margin-bottom: 8px;
-}
+.coming-soon-box .label { margin-bottom: 8px; }
 
 .coming-soon-box p {
-  font-size: 0.9rem;
-  color: var(--text-muted);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
   margin: 0;
 }
 
@@ -497,8 +639,8 @@ p { margin-bottom: 1.25em; }
    ============================================ */
 
 footer {
-  background: var(--green-dark);
-  color: var(--cream);
+  background: var(--deep-fir);
+  color: var(--mint);
   padding: 56px 0;
 }
 
@@ -509,14 +651,28 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
 }
 
 .footer-logo {
-  font-family: var(--font-logo);
-  font-size: 1.7rem;
-  letter-spacing: 0.02em;
-  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--cream);
   line-height: 1;
+}
+
+.footer-logo img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.footer-logo span {
+  font-family: var(--font-script);
+  font-weight: 300;
+  font-size: 1.2rem;
+  white-space: nowrap;
 }
 
 .footer-links {
@@ -526,20 +682,21 @@ footer {
 }
 
 .footer-links a {
+  font-weight: 500;
   font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cream);
-  opacity: 0.6;
-  transition: opacity 0.2s;
+  color: var(--mint);
+  transition: color 0.2s;
 }
 
-.footer-links a:hover { opacity: 1; }
+.footer-links a:hover { color: var(--white); }
 
 .footer-copy {
-  font-size: 0.72rem;
-  opacity: 0.4;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: var(--mint);
+  letter-spacing: 0.04em;
+  margin: 0;
 }
 
 
@@ -548,15 +705,18 @@ footer {
    ============================================ */
 
 @media (max-width: 680px) {
-  nav { padding: 0 24px; }
+  nav { padding: 0 20px; }
 
-  .nav-links {
-    gap: 20px;
-  }
+  .nav-logo { gap: 10px; }
+  .nav-logo img { width: 38px; height: 38px; }
+  .nav-logo span { font-size: 1.05rem; }
+
+  .nav-links { gap: 16px; }
+  .nav-links a.nav-cta { padding: 8px 12px; }
 
   .container { padding: 0 20px; }
 
-  .hero { padding: 60px 0 56px; }
+  .hero { padding: 56px 0 48px; }
 
   .featured-card {
     grid-template-columns: 1fr;
@@ -584,4 +744,9 @@ footer {
   }
 
   .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+
+/* Narrow phones: keep the monogram, drop the wordmark in the nav so the links fit */
+@media (max-width: 460px) {
+  .nav-logo span { display: none; }
 }

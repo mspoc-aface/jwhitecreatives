@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>jwhitecreatives — letters & essays</title>
-  <meta name="description" content="Letters written to people, places, ideas. Essays in the form of correspondence." />
+  <title>J. White Creatives — A collection of correspondence</title>
+  <meta name="description" content="Essays written as letters. A collection of correspondence." />
+  <link rel="icon" type="image/svg+xml" href="assets/jw-monogram.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <!-- ====== NAV ====== -->
   <nav>
-    <a href="index.html" class="nav-logo">J.White <span>Creatives</span></a>
+    <a href="index.html" class="nav-logo" aria-label="J. White Creatives, home">
+      <img src="assets/jw-monogram.svg" alt="" width="46" height="46" />
+      <span>J. White Creatives</span>
+    </a>
     <ul class="nav-links">
       <li><a href="publications.html">Letters</a></li>
       <li><a href="about.html">About</a></li>
+      <li><a class="nav-cta" href="https://jwhitecreatives.substack.com/" target="_blank" rel="noopener">Subscribe</a></li>
     </ul>
   </nav>
 
@@ -23,10 +28,13 @@
     <!-- ====== HERO ====== -->
     <section class="hero">
       <div class="container">
-        <p class="label">白茉莉 &nbsp;·&nbsp; jasmine white creatives</p>
-        <h1>Letters to people,<br>places, and ideas.</h1>
+        <p class="label"><span class="zh">白茉莉</span> &nbsp;·&nbsp; jasmine white creatives</p>
+        <h1 class="slogan">A collection of correspondence.</h1>
         <p class="hero-sub">Essays in the form of correspondence. On living, on time, on the things we carry.</p>
-        <a href="publications.html" class="btn">Read the letters</a>
+        <div class="hero-actions">
+          <a href="publications.html" class="btn btn-filled">Read the letters</a>
+          <a href="https://jwhitecreatives.substack.com/" class="btn" target="_blank" rel="noopener">Subscribe on Substack</a>
+        </div>
       </div>
     </section>
 
@@ -43,7 +51,7 @@
           <div class="divider-v"></div>
           <div class="featured-content">
             <h3></h3>
-            <p></p>
+            <p class="featured-excerpt"></p>
             <a class="read-link" href="#">Read</a>
           </div>
         </div>
@@ -55,7 +63,7 @@
       <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 32px;">
         <div style="max-width: 440px;">
           <p class="label" style="margin-bottom: 14px;">About the project</p>
-          <p style="font-family: var(--font-display); font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin: 0;">
+          <p style="font-size: 1.05rem; line-height: 1.75; color: var(--ink-soft); margin: 0;">
             jwhitecreatives is a space for essays written as letters — to strangers, to cities, to abstract nouns, to selves past and future. A practice of attention, made public.
           </p>
         </div>
@@ -68,29 +76,49 @@
   <!-- ====== FOOTER ====== -->
   <footer>
     <div class="footer-inner">
-      <div class="footer-logo">J.White Creatives</div>
+      <div class="footer-logo">
+        <img src="assets/jw-monogram-light.svg" alt="" width="44" height="44" />
+        <span>J. White Creatives</span>
+      </div>
       <ul class="footer-links">
         <li><a href="publications.html">Letters</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="https://jwhitecreatives.substack.com/" target="_blank" rel="noopener">Substack</a></li>
       </ul>
-      <p class="footer-copy">© 2025 jwhitecreatives</p>
+      <p class="footer-copy">© 2026 J. White Creatives</p>
     </div>
   </footer>
 
+  <script src="essays.js"></script>
   <script>
-    // Load featured essay from essays.json
-    fetch('essays.json')
-      .then(r => r.json())
+    // Letters live in essays.js (a plain script, so pages also work opened straight from disk).
+    const loadEssays = () => Promise.resolve(window.ESSAYS || []);
+
+    // A letter with a "content" body is read on this site. Without one, a "url"
+    // sends the reader to Substack.
+    const hasBody = e => Array.isArray(e.content) && e.content.length > 0;
+    const isExternal = e => Boolean(e.url) && !hasBody(e);
+    const letterHref = e => isExternal(e) ? e.url : `essay.html?slug=${encodeURIComponent(e.slug)}`;
+
+    // Load featured letter from essays.json
+    loadEssays()
       .then(essays => {
         const featured = essays.find(e => e.featured) || essays[0];
-        if (!featured) return;
+        if (!featured) { document.getElementById('featured').style.display = 'none'; return; }
 
         const card = document.getElementById('featured-card');
         card.querySelector('.essay-date').textContent = featured.dateDisplay;
         card.querySelector('.essay-recipient').textContent = featured.recipient;
         card.querySelector('h3').textContent = featured.title;
-        card.querySelector('p').textContent = featured.excerpt;
-        card.querySelector('.read-link').href = `essay.html?slug=${featured.slug}`;
+        card.querySelector('.featured-excerpt').textContent = featured.excerpt;
+
+        const link = card.querySelector('.read-link');
+        link.href = letterHref(featured);
+        if (isExternal(featured)) {
+          link.textContent = 'Read on Substack';
+          link.target = '_blank';
+          link.rel = 'noopener';
+        }
       })
       .catch(() => {
         // Hide featured section if no data yet
